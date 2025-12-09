@@ -1,0 +1,5 @@
+{
+  "name": "Stand Awakener",
+  "description": "Upload a photo to awaken your JoJo's Bizarre Adventure Stand. Generates a unique Stand image and a detailed ability stats panel using Gemini 2.5 Flash.",
+  "requestFramePermissions": []
+}

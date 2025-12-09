@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>赈助人JOJO风格化 - Stand Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&family=ZCOOL+QingKe+HuangYou&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #0b0b0f;
+        color: #e0e0e0;
+        overflow: hidden; /* Prevent scrolling */
+      }
+      
+      .font-jojo {
+        font-family: 'ZCOOL QingKe HuangYou', 'Bangers', cursive;
+        letter-spacing: 0.1em;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px; /* Thinner scrollbar */
+      }
+      ::-webkit-scrollbar-track {
+        background: #121212; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #9333ea; 
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #d946ef; 
+      }
+
+      /* JoJo Patterns */
+      .bg-jojo-pattern {
+        background-color: #0b0b0f;
+        background-image: 
+          linear-gradient(45deg, #1a1a2e 25%, transparent 25%, transparent 75%, #1a1a2e 75%, #1a1a2e),
+          linear-gradient(45deg, #1a1a2e 25%, transparent 25%, transparent 75%, #1a1a2e 75%, #1a1a2e);
+        background-size: 60px 60px;
+        background-position: 0 0, 30px 30px;
+      }
+
+      .jojo-border {
+        clip-path: polygon(
+          0 10px, 10px 0, 
+          calc(100% - 10px) 0, 100% 10px, 
+          100% calc(100% - 10px), calc(100% - 10px) 100%, 
+          10px 100%, 0 calc(100% - 10px)
+        );
+      }
+
+      @keyframes menacing {
+        0% { transform: translate(0, 0) scale(1); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translate(-5px, -15px) scale(1.1); opacity: 0; }
+      }
+      
+      @keyframes float-up {
+        0% { transform: translateY(100vh) rotate(var(--rot)); opacity: 0; }
+        20% { opacity: var(--opacity); }
+        80% { opacity: var(--opacity); }
+        100% { transform: translateY(-20vh) rotate(var(--rot)); opacity: 0; }
+      }
+      
+      @keyframes shine {
+        100% { left: 125%; }
+      }
+
+      .menacing-text {
+        position: absolute;
+        font-weight: 900;
+        pointer-events: none;
+        animation: menacing 2s infinite;
+        font-family: 'Times New Roman', serif; /* Classic manga sound effect font vibe */
+      }
+
+      .shake:hover {
+        animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+      }
+
+      @keyframes shake {
+        10%, 90% { transform: translate3d(-1px, 0, 0); }
+        20%, 80% { transform: translate3d(2px, 0, 0); }
+        30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+        40%, 60% { transform: translate3d(4px, 0, 0); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-jojo-pattern h-screen w-screen overflow-hidden">
+    <div id="root" class="h-full w-full"></div>
+  </body>
+</html>
